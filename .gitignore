@@ -1,0 +1,9 @@
+node_modules/
+node_modules_partial_20260728/
+dist/
+.next/
+.wrangler/
+*.log
+.env
+.env.*
+source-assets/
