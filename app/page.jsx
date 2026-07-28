@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 
 const APPLY_URL = "https://www.vestafi.co/apply";
+const PUBLIC_BASE = import.meta.env.BASE_URL ?? "/";
+const assetPath = (path) => `${PUBLIC_BASE}${path.replace(/^\//, "")}`;
 
 const Arrow = () => (
   <svg aria-hidden="true" viewBox="0 0 20 20">
@@ -12,7 +14,7 @@ const Arrow = () => (
 
 const Wordmark = ({ light = false }) => (
   <a className={`wordmark ${light ? "wordmark--light" : ""}`} href="#top" aria-label="VestaFi home">
-    <img src="/assets/vestafi-logo.webp" alt="" width="128" height="53" />
+    <img src={assetPath("assets/vestafi-logo.webp")} alt="" width="128" height="53" />
   </a>
 );
 
@@ -85,7 +87,7 @@ function Hero() {
       </div>
       <figure className="hero-visual reveal">
         <img
-          src="/assets/vestafi-kampala-hero.webp"
+          src={assetPath("assets/vestafi-kampala-hero.webp")}
           alt="Architectural concept of a contemporary condominium at dusk in Kampala"
           width="1536"
           height="1024"
@@ -260,7 +262,7 @@ function Founder() {
     <section className="founder-section" id="founder">
       <div className="founder-image reveal">
         <img
-          src="/assets/hakiza-ronald.webp"
+          src={assetPath("assets/hakiza-ronald.webp")}
           alt="Hakiza Ronald, founder and operator of VestaFi"
           width="640"
           height="800"
